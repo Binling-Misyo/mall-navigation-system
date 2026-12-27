@@ -1,0 +1,26 @@
+# 依赖与构建产物
+node_modules/
+vendor/
+dist/
+
+# 本地环境配置（含数据库口令、高德 Key 等敏感信息，复制 example 后自行填写）
+backend/config/config.php
+frontend/.env
+
+# 运行期临时文件
+backend/storage/tmp/*
+!backend/storage/tmp/.gitkeep
+*.log
+*.tmp
+
+# 交作业打包副本与大压缩包
+202415140173-程红量/
+*.zip
+
+# 编辑器 / 系统杂项
+.qoder-office-docx-locks/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/

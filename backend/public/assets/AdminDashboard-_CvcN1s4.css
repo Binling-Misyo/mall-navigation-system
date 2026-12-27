@@ -1,0 +1,1 @@
+.board[data-v-3bf082a6]{display:grid;gap:1rem}.chart-cols[data-v-3bf082a6]{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,14fr);gap:1rem}.figs-wide[data-v-3bf082a6]{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}@media(max-width:1023px){.chart-cols[data-v-3bf082a6]{grid-template-columns:minmax(0,1fr)}}

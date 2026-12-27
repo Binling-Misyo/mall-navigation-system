@@ -1,0 +1,122 @@
+@import './fonts.css';
+@import './endfield.css';
+@import './element-ef.css';
+
+/* ==========================================================================
+   global.css: 星光购物中心自己的那一层
+   --------------------------------------------------------------------------
+   变体（只在这里设置一次，其余全部走 --ef-*）：
+     data-ef-accent="amber"   强调色 #FFB31F（墨字压在上面 10.1:1）
+     data-ef-paper="warm"     偏米的纸
+     data-ef-cut="wide"       切角 ×1.6
+     data-ef-ground="contours" 两角极淡的等高线
+     data-ef-density="standard"
+     data-ef-motion="full"
+   属性写在 index.html 的 <html> 上。
+   ========================================================================== */
+
+:root {
+  --ef-page-max: 1280px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--ef-paper);
+  color: var(--ef-ink);
+  font-family: var(--ef-font-ui);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--ef-rule) transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 页面骨架：左右页边距跟随 --ef-pad（手机 16 / 桌面 40） */
+.page-container {
+  width: 100%;
+  max-width: var(--ef-page-max);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) var(--ef-pad) 4rem;
+}
+
+/* 一块白板：1px 细线，没有圆角和投影 */
+.page-card {
+  background: var(--ef-panel);
+  border: 1px solid var(--ef-rule);
+  padding: 1.25rem;
+}
+
+/* 段落标题：粗体中文，前面一块实心墨 */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-family: var(--ef-font-ui);
+  font-size: var(--ef-t-h2);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ef-ink);
+}
+
+.section-title::before {
+  content: '';
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--ef-ink);
+}
+
+.section-title .el-icon {
+  color: var(--ef-ink-2);
+}
+
+.text-muted {
+  color: var(--ef-ink-2);
+  font-size: var(--ef-t-field);
+  line-height: 1.5;
+}
+
+/* 价格是数据：宽体等宽数字，墨色粗体 */
+.price-tag {
+  color: var(--ef-ink);
+  font-family: var(--ef-font-ui);
+  font-stretch: var(--ef-wide);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 全站通用的图片占位：斜线纹，不用灰块 */
+.img-fallback {
+  display: grid;
+  place-items: center;
+  background: var(--ef-hatch), var(--ef-paper);
+  color: var(--ef-ink-2);
+}
+
+/* 表格 / 列表横向滚动时不被撑破 */
+.ef-scroll-x {
+  overflow-x: auto;
+  scrollbar-color: var(--ef-rule) transparent;
+}
+
+/* 触屏：可点的东西点击区域不小于 44px */
+@media (pointer: coarse) {
+  .ef-btn,
+  .ef-btn.small {
+    min-height: 2.75rem;
+  }
+}

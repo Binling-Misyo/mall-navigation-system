@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html
+  lang="zh-CN"
+  data-ef-accent="amber"
+  data-ef-paper="warm"
+  data-ef-cut="wide"
+  data-ef-ground="contours"
+  data-ef-density="standard"
+  data-ef-motion="full"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星光购物中心 · 线下购物导航</title>
+    <meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1B1A17" media="(prefers-color-scheme: dark)" />
+    <script>
+      // 先写好主题再画页面，避免闪烁。默认浅色；记住的选择优先。
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light'
+          document.documentElement.dataset.theme = theme
+          if (theme === 'dark') document.documentElement.classList.add('dark')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body class="ef ef-contours">
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

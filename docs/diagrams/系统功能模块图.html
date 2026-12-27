@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>系统功能模块图</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #fff;
+    padding: 28px 32px;
+    width: 1360px;
+  }
+  .root {
+    text-align: center;
+    background: linear-gradient(135deg, #6c5ce7, #4834d4);
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    padding: 14px 0;
+    border-radius: 10px;
+    letter-spacing: 2px;
+  }
+  .connector { height: 26px; position: relative; }
+  .connector::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0;
+    width: 2px; background: #b9b3f0;
+  }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+  .cols::before {
+    content: ""; position: absolute; top: -14px; left: 12.5%; right: 12.5%;
+    height: 2px; background: #b9b3f0;
+  }
+  .col { position: relative; padding-top: 14px; }
+  .col::before {
+    content: ""; position: absolute; top: 0; left: 50%; height: 14px;
+    width: 2px; background: #b9b3f0;
+  }
+  .role {
+    text-align: center; font-size: 16px; font-weight: 700; color: #fff;
+    padding: 9px 0; border-radius: 8px; letter-spacing: 1px;
+  }
+  .role.guest { background: #00a8a8; }
+  .role.user { background: #0984e3; }
+  .role.merchant { background: #e17055; }
+  .role.admin { background: #6c5ce7; }
+  .mods { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .mod {
+    background: #f6f5ff; border: 1px solid #d6d1f5; border-radius: 7px;
+    font-size: 13.5px; color: #333; text-align: center; padding: 8px 6px; line-height: 1.45;
+  }
+  .mod b { color: #4834d4; }
+</style>
+</head>
+<body>
+  <div class="root">线下购物导航系统（星光购物中心）</div>
+  <div class="connector"></div>
+  <div class="cols">
+    <div class="col">
+      <div class="role guest">游客</div>
+      <div class="mods">
+        <div class="mod">浏览首页 / 商圈公告</div>
+        <div class="mod">搜索商家 · 分类筛选 · 排序</div>
+        <div class="mod">查看商家详情 / 图片 / 优惠 / 评价</div>
+        <div class="mod">注册账号</div>
+        <div class="mod">登录系统</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="role user">注册用户</div>
+      <div class="mods">
+        <div class="mod">游客全部浏览功能</div>
+        <div class="mod">个人资料 / 头像上传 / 修改密码</div>
+        <div class="mod">收藏 · 取消收藏商家</div>
+        <div class="mod">发表评价 / 删除我的评价</div>
+        <div class="mod">收藏夹 · 浏览记录 · 我的评价</div>
+        <div class="mod">入口到店铺的步行路线导航</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="role merchant">商家</div>
+      <div class="mods">
+        <div class="mod">开店与店铺资料维护（含选点 / Logo）</div>
+        <div class="mod">店铺图片管理（≤20 张）</div>
+        <div class="mod">优惠信息发布 · 上下架 · 删除</div>
+        <div class="mod">评价查看与回复</div>
+        <div class="mod">经营概览：指标卡 + 7 天趋势</div>
+        <div class="mod">营业状态切换</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="role admin">管理员</div>
+      <div class="mods">
+        <div class="mod">数据统计大屏（ECharts）</div>
+        <div class="mod">商家审核（通过 / 驳回备注）/ 编辑 / 删除</div>
+        <div class="mod">用户启用 / 禁用</div>
+        <div class="mod">商家分类维护</div>
+        <div class="mod">评价显示 / 隐藏 / 删除</div>
+        <div class="mod">公告发布维护</div>
+        <div class="mod">系统设置（商场信息 / 入口坐标）</div>
+        <div class="mod">商家与评价 CSV 导出</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1) 所有 /api/* 请求交给前端控制器
+    RewriteRule ^api(/.*)?$ index.php [L,QSA]
+
+    # 2) 站点根走 SPA（避免命中目录规则后由 DirectoryIndex 指向 index.php）
+    RewriteRule ^$ index.html [L]
+
+    # 3) 真实存在的文件/目录直接返回（静态资源、上传图片等）
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 4) 其余路径回退到 SPA（Vue history 路由）
+    RewriteRule ^ index.html [L]
+</IfModule>

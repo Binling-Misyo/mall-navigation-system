@@ -1,0 +1,138 @@
+/*
+ * 商家 / 管理后台通用版式（endfield 主题层之上的一层）
+ * 只用 console- 前缀类名，不与前台 portal 样式冲突；
+ * 颜色、圆角、投影一律走 --ef-* 变量，不写死。
+ */
+
+.console-page {
+  max-width: 88rem;
+  margin: 0 auto;
+}
+
+/* ---------- 页头：标题 + 右侧操作区 ---------- */
+.console-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.console-head h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  color: var(--ef-ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.console-head h2 small {
+  color: var(--ef-ink-2);
+  font-size: 0.7rem;
+  font-stretch: var(--ef-wider);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.console-sub {
+  margin-top: 0.35rem;
+  color: var(--ef-ink-2);
+  font-size: var(--ef-t-field);
+}
+
+.console-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- 面板 ---------- */
+.console-card {
+  border-radius: 0;
+  border: 1px solid var(--ef-rule);
+  box-shadow: none;
+  background: var(--ef-panel);
+}
+
+.console-card + .console-card {
+  margin-top: 1rem;
+}
+
+.console-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ef-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.console-card-title::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--ef-ink);
+}
+
+/* ---------- 工具栏与分页 ---------- */
+.console-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.console-toolbar .toolbar-spacer {
+  flex: 1;
+}
+
+.console-pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+/* ---------- 统计卡片网格 ---------- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 表格 ---------- */
+.console-table th.el-table__cell {
+  background: transparent;
+  color: var(--ef-ink-2);
+  font-weight: 700;
+}
+
+/* 待审核商家行（AdminMerchants 通过 row-class-name 添加） */
+.el-table .row-pending > td.el-table__cell {
+  background: color-mix(in srgb, var(--ef-signal) 22%, transparent) !important;
+}
+
+.el-table .row-pending:hover > td.el-table__cell {
+  background: color-mix(in srgb, var(--ef-signal) 34%, transparent) !important;
+}
+
+/* ---------- 辅助文字 ---------- */
+.muted {
+  color: var(--ef-ink-2);
+  font-size: var(--ef-t-field);
+}
+
+@media (max-width: 768px) {
+  .console-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
